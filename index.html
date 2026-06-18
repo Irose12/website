@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🌍 World Explorer</title>
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🌍 World Explorer</h1>
+  
+
+    <div class="controls">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search countries..."
+        >
+
+        <select id="regionFilter">
+            <option value="">All Regions</option>
+            <option value="Africa">Africa</option>
+            <option value="Americas">Americas</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="Oceania">Oceania</option>
+        </select>
+
+        <select id="sortPopulation">
+            <option value="">Sort Population</option>
+            <option value="asc">Low → High</option>
+            <option value="desc">High → Low</option>
+        </select>
+<section id="regionCountriesSection" class="hidden">
+    <h2 id="selectedRegionTitle"></h2>
+    <div id="regionCountries"></div>
+</section>
+    </div>
+</header>
+<h2 class="section-title">
+    🌍 World Regions Statistics
+</h2>
+
+<canvas id="regionChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('regionChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: [
+            'Africa',
+            'Asia',
+            'Europe',
+            'North America',
+            'South America',
+            'Oceania'
+        ],
+        datasets: [
+            {
+                label: 'Population (Millions)',
+                data: [
+                    1500,
+                    4800,
+                    745,
+                    600,
+                    440,
+                    46
+                ],
+                backgroundColor: [
+                    '#28a745',
+                    '#ff9800',
+                    '#2196f3',
+                    '#9c27b0',
+                    '#e91e63',
+                    '#00bcd4'
+                ],
+                borderRadius: 8
+            },
+            {
+                label: 'Area (Million km²)',
+                data: [
+                    30.3,
+                    44.6,
+                    10.2,
+                    24.7,
+                    17.8,
+                    8.5
+                ],
+                backgroundColor: '#555',
+                borderRadius: 8
+            }
+        ]
+    },
+
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: 'top'
+            },
+            title: {
+                display: true,
+                text: 'World Regions Comparison'
+            }
+        },
+
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+<section>
+    <h2>World Regions Statistics</h2>
+    <div id="regionsContainer"></div>
+</section>
+
+<div id="loading" class="message hidden">Loading countries...</div>
+
+<div id="error" class="message hidden">
+    Failed to load data.
+    <button id="retryBtn">Retry</button>
+</div>
+
+<section id="stats">
+    <div class="stat-card">
+        <h3>🌍 Total Countries</h3>
+        <p id="countryCount">218</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>👥 Total Population</h3>
+        <p id="populationTotal">9.5 billion</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>📌 Showing</h3>
+        <p id="showingCount">40</p>
+    </div>
+</section>
+
+<section id="countryGrid"></section>
+
+<div id="empty" class="message hidden">No countries found.</div>
+
+<div id="detailModal" class="modal hidden">
+    <div class="modal-content">
+        <button id="closeModal">✖</button>
+        <div id="countryDetails"></div>
+    </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
